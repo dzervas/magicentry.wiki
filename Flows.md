@@ -65,8 +65,8 @@ For example using [ingress-nginx](https://kubernetes.github.io/ingress-nginx/) t
 As the [Scoped Login](#scoped-login) flow generates a valid scoped session that is leaked through a GET request, the generated scoped session code must get replaced by a different scoped session transfered during the first use of the code
 
 1. Request the status of the user's authentication (`GET /status`) with the appropriate `X-Original-Url` and `Referer` headers (e.g. through a [rewrite](https://kubernetes.github.io/ingress-nginx/examples/rewrite/))
-1a. If it's the first request after the [Scoped Login flow](#scoped-login), an accompanied scoped session code must be transferred through a cookie (`scoped_session_code`) and a new long-lived scoped session cookie should be sent to the user that is valid for the appropriate target URL 
-    - The new scoped session must be valid for as long as the bound global session is valid for
-    - The new scoped session must be valid for the exact host AND path that the proxy checks the status (e.g. the rewrite target, `https://hello.example.com/auth-status`)
-    - The old scoped session code should no longer be valid
-1b. If it's any follow-up request the scoped session should be validated and on success return `HTTP OK 200`
+    - If it's the first request after the [Scoped Login flow](#scoped-login), an accompanied scoped session code must be transferred through a cookie (`scoped_session_code`) and a new long-lived scoped session cookie should be sent to the user that is valid for the appropriate target URL 
+      - The new scoped session must be valid for as long as the bound global session is valid for
+      - The new scoped session must be valid for the exact host AND path that the proxy checks the status (e.g. the rewrite target, `https://hello.example.com/auth-status`)
+      - The old scoped session code should no longer be valid
+    - If it's any follow-up request the scoped session should be validated and on success return `HTTP OK 200`
