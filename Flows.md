@@ -1,5 +1,3 @@
-# Flows
-
 This page describes the available paths of interaction that a user or client can take.
 
 "Client" is any third-party application that uses the API and "user" is a browser and is considered a physical person.
